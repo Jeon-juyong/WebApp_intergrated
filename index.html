@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="서울 여행 도우미 - 경복궁 탐방, 서울 길찾기, 지역별 날씨 앱 모음">
+  <title>서울 여행 도우미 · 앱 모음</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #5f6670;
+      --line: #e4ddd2;
+      --palace: #b23a2e;
+      --nav: #1a73e8;
+      --weather: #0f8f7e;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 56px 20px 32px;
+      text-align: center;
+    }
+    header .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--palace);
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 8px 20px 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 24px 22px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--accent);
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .08);
+      border-color: var(--accent);
+      outline: none;
+    }
+    .card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      background: color-mix(in srgb, var(--accent) 12%, white);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      flex: 1;
+    }
+    .card ul {
+      list-style: none;
+      margin: 14px 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .card li {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f3f1ed;
+      color: var(--muted);
+    }
+    .card .go {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--accent);
+    }
+    .card .go::after { content: " →"; }
+    .palace  { --accent: var(--palace); }
+    .nav     { --accent: var(--nav); }
+    .weather { --accent: var(--weather); }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">MOBILE PROGRAMMING · SEOUL</span>
+    <h1>서울 여행 도우미</h1>
+    <p>보고 싶은 앱을 선택하세요.</p>
+  </header>
+
+  <main>
+    <a class="card palace" href="./Kyungbok/Gyeongbokgung.html">
+      <div class="icon" aria-hidden="true">🏯</div>
+      <h2>경복궁 문화유산 탐방</h2>
+      <p>경복궁의 주요 전각과 풍경을 사진·영상·음악과 함께 둘러보는 탐방 앱입니다.</p>
+      <ul><li>jQuery Mobile</li><li>갤러리</li><li>영상·오디오</li></ul>
+      <span class="go">탐방 시작</span>
+    </a>
+
+    <a class="card nav" href="./SeoulNavigation/Seoul_Navigation.html">
+      <div class="icon" aria-hidden="true">🗺️</div>
+      <h2>서울 길찾기</h2>
+      <p>Google 지도로 서울의 장소를 검색하고 출발지에서 도착지까지 경로를 찾는 앱입니다.</p>
+      <ul><li>Google Maps API</li><li>GPS</li><li>경로 안내</li></ul>
+      <span class="go">길찾기 열기</span>
+    </a>
+
+    <a class="card weather" href="./Weather/weather-app.html">
+      <div class="icon" aria-hidden="true">⛅</div>
+      <h2>지역별 날씨</h2>
+      <p>지역을 검색해 현재 날씨와 예보를 확인하는 날씨 앱입니다.</p>
+      <ul><li>Open-Meteo API</li><li>지역 검색</li><li>예보</li></ul>
+      <span class="go">날씨 보기</span>
+    </a>
+  </main>
+
+  <footer>
+    모바일프로그래밍기초 · 서울 앱 모음
+  </footer>
+</body>
+</html>
